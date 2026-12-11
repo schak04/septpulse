@@ -9,6 +9,20 @@ At a high level, this system monitors external services by periodically sending 
 
 ---
 
+## References (Currently Reading)
+
+- https://sre.google/sre-book/monitoring-distributed-systems
+- https://prometheus.io/docs/introduction/first_steps
+- https://go.dev/blog/pipelines
+- https://go.dev/blog/context
+- https://pkg.go.dev/context
+- https://pkg.go.dev/net/http
+- https://go.dev/doc/database
+- https://go.dev/doc/database/manage-connections
+- https://www.postgresql.org/docs/current/tutorial.html
+
+---
+
 ## Author
 
 [Saptaparno Chakraborty](https://github.com/schak04)
