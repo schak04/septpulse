@@ -8,6 +8,18 @@ Clients send requests, those hit the API (REST). The API uses the Service Manage
 
 The Scheduler reads service configurations from the Service Repository and submits due checks to the Worker Pool. Workers run checks through the HTTP(S) Check Executor, which sends requests to monitored services. The Health Evaluator evaluates each check outcome and returns it to the Worker Pool, which stores the result through the Result Repository. The API can then retrieve results, including the latest status and check history.
 
+---
+
+## Health-check Sequence
+
+![health-check sequence](./diagrams/sequence.png)
+
+The Scheduler retrieves enabled service configurations from the Service Repository, then selects checks that are due and submits them to the Worker Pool. A worker runs each job through the HTTP(S) Check Executor, which measures the request time and reports the response or transport failure, including a timeout, as the raw outcome.
+
+The Health Evaluator uses the outcome and service configuration to determine the check result. The Worker Pool sends that result to the Result Repository for insertion in PostgreSQL. The repository reports whether persistence succeeded; a result is stored for later retrieval only when the insert succeeds.
+
+---
+
 ## Component Responsibilities
 
 | Component              | Responsibility                                                                                   |
@@ -21,6 +33,4 @@ The Scheduler reads service configurations from the Service Repository and submi
 | Health Evaluator       | Determine healthy/unhealthy based on check outcomes and configuration                            |
 | Result Repository      | Persist and retrieve health-check results for the API and service manager                        |
 
-## Health-check Sequence
-
-Diagram yet to be drawn...
+---
