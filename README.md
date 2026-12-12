@@ -11,7 +11,7 @@ At a high level, this is intended to monitor external services by periodically s
 
 ---
 
-## References (Currently Reading)
+## References
 
 - https://sre.google/sre-book/monitoring-distributed-systems
 - https://prometheus.io/docs/introduction/first_steps
@@ -22,6 +22,7 @@ At a high level, this is intended to monitor external services by periodically s
 - https://go.dev/doc/database
 - https://go.dev/doc/database/manage-connections
 - https://www.postgresql.org/docs/current/tutorial.html
+- https://knowhow.visual-paradigm.com/uml/seq-diagram-combined-fragment
 
 ---
 
