@@ -2,6 +2,8 @@
 
 A service-health monitoring system I'm writing using Go + PostgreSQL.
 
+![architecture](./docs/diagrams/architecture.png)
+
 At a high level, this is intended to monitor external services by periodically sending health-check requests and recording their availability and response times.
 
 > [!NOTE]  
