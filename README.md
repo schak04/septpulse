@@ -6,7 +6,8 @@ A service-health monitoring system I'm currently designing & about to start writ
 
 ## Design
 
-The design artifacts below show the system at different levels. See the [architecture document](docs/architecture.md) for component responsibilities and the health-check flow, and the [MVP requirements](docs/requirements.md) for the planned scope and constraints.
+I've documented the overall system architecture, the health-check flow, and the component responsibilities in the [architecture document](docs/architecture.md).  
+Planned scope and constraints: [MVP requirements](docs/requirements.md)
 
 ### High-level
 
