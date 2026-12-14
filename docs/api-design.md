@@ -95,6 +95,8 @@ Partially updates a service's configuration.
 
 Only the fields being updated need to be provided.
 
+An omitted field remains unchanged. An explicitly supplied `false` sets `enabled` to false; `null` is not valid for configuration fields.
+
 **Request body:**
 
 ```json
@@ -132,10 +134,10 @@ Retrieves historical health-check results for a service.
 
 **Query parameters:**
 
-| Parameter | Description               | Default |
-| --------- | ------------------------- | ------- |
-| `limit`   | Maximum number of results | 20      |
-| `offset`  | Number of results to skip | 0       |
+| Parameter | Description                                | Default |
+| --------- | ------------------------------------------ | ------- |
+| `limit`   | Number of results to return, from 1 to 100 | 20      |
+| `offset`  | Number of results to skip                  | 0       |
 
 Results are ordered by `checked_at` descending, with result ID as a secondary descending sort key.
 
@@ -158,7 +160,7 @@ Results are ordered by `checked_at` descending, with result ID as a secondary de
       "service_id": 1,
       "status": "unhealthy",
       "checked_at": "2026-12-14T10:04:30Z",
-      "response_time_ms": null,
+      "response_time_ms": 24,
       "http_status_code": null,
       "error_message": "Connection timeout"
     }
@@ -180,14 +182,15 @@ Retrieves the most recently completed health-check result.
 
 Returns a single health-check result.
 
-If the service has never completed a health check, return: `404 Not Found` with an appropriate error response.
+If the service exists but has no completed health check, return `404 Not Found` with error code `NO_COMPLETED_CHECK`. If the service does not exist, return `404 Not Found` with error code `SERVICE_NOT_FOUND`.
 
 ## Validation Rules
 
 ### Service configuration
 
 - `name` must contain between 1 and 255 characters.
-- `url` must be a valid HTTP or HTTPS URL.
+- `url` must be an absolute HTTP or HTTPS URL with a valid host and structure. URLs with embedded credentials are rejected.
+- Before each request, the destination must resolve only to public IP addresses. Loopback, private, link-local, and unspecified addresses are rejected. Redirect destinations are subject to the same checks.
 - `check_interval_seconds` must be positive.
 - `request_timeout_ms` must be positive.
 - Expected HTTP status codes must be between 100 and 599.
@@ -199,8 +202,11 @@ If the service has never completed a health check, return: `404 Not Found` with 
 ### Health result queries
 
 - Service IDs must be valid.
-- `limit` must be positive and capped at a configured maximum.
-- `offset` must be non-negative.
+- `limit` must be an integer from 1 to 100; values outside this range are rejected with `400 Bad Request`.
+- `offset` must be a non-negative integer; invalid values are rejected with `400 Bad Request`.
+- Invalid service IDs are rejected with `400 Bad Request`.
+
+Response time is the elapsed time for a health-check attempt. It is recorded for successful and failed requests whenever measurable; it is `null` only when no duration can be measured. The HTTP status code is `null` when no HTTP response is received.
 
 ## HTTP Status Codes
 

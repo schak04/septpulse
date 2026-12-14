@@ -44,7 +44,7 @@ CREATE TABLE check_results (
     status VARCHAR(10) NOT NULL
         CHECK (status IN ('healthy', 'unhealthy')),
 
-    checked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    checked_at TIMESTAMPTZ NOT NULL,
 
     response_time_ms BIGINT
         CHECK (response_time_ms >= 0),
@@ -88,7 +88,7 @@ Use `BIGINT GENERATED ALWAYS AS IDENTITY` primary keys for services and check re
 
 ### Current Service Status
 
-The current status is determined by the most recently completed health check.
+`checked_at` records when the health check completes. The current status is determined by the result with the latest `checked_at` timestamp.
 
 A service without any completed health checks has the status `unknown`.
 
@@ -106,6 +106,8 @@ The application must support:
 - Inserting a result for a service.
 
 The `(service_id, checked_at DESC)` index supports latest-result and history queries.
+
+`response_time_ms` records elapsed time for successful and failed checks whenever measurable. It is `NULL` only when no duration can be measured.
 
 ### Future Considerations
 

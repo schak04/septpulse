@@ -16,7 +16,7 @@ The Scheduler reads service configurations from the Service Repository and submi
 
 The Scheduler retrieves enabled service configurations from the Service Repository, then selects checks that are due and submits them to the Worker Pool. A worker runs each job through the HTTP(S) Check Executor, which measures the request time and reports the response or transport failure, including a timeout, as the raw outcome.
 
-The Health Evaluator uses the outcome and service configuration to determine the check result. The Worker Pool sends that result to the Result Repository for insertion in PostgreSQL. The repository reports whether persistence succeeded; a result is stored for later retrieval only when the insert succeeds.
+The Health Evaluator uses the outcome and service configuration to determine the check result. The result's `checked_at` timestamp records when the check completes. The Worker Pool sends that result to the Result Repository for insertion in PostgreSQL. The repository reports whether persistence succeeded; a result is stored for later retrieval only when the insert succeeds.
 
 ---
 
