@@ -56,7 +56,7 @@ CREATE TABLE check_results (
 );
 
 CREATE INDEX idx_check_results_service_checked_at
-ON check_results (service_id, checked_at DESC);
+ON check_results (service_id, checked_at DESC, id DESC);
 ```
 
 ## Relationships and Constraints
@@ -67,12 +67,14 @@ The schema constraints reject invalid configuration values and result data at th
 
 ## Indexing Strategy
 
-**Index:** `(service_id, checked_at DESC)`
+**Index:** `(service_id, checked_at DESC, id DESC)`
 
 Justification:
 
 - Efficiently retrieves historical results for a particular service.
-- Supports retrieving the latest check result using descending timestamp order.
+- Supports retrieving the latest check result using `checked_at DESC, id DESC` order.
+
+> Timestamp ordering needs id as a tie-breaker, since they aren't guaranteed to be unique. That is why queries use `checked_at DESC, id DESC`.
 
 ## Deletion Policy
 
@@ -88,7 +90,7 @@ Use `BIGINT GENERATED ALWAYS AS IDENTITY` primary keys for services and check re
 
 ### Current Service Status
 
-`checked_at` records when the health check completes. The current status is determined by the result with the latest `checked_at` timestamp.
+`checked_at` records when the health check completes. The current status is determined by the result ordered by `checked_at DESC, id DESC`, so results with the same timestamp have a consistent order.
 
 A service without any completed health checks has the status `unknown`.
 
@@ -101,11 +103,11 @@ Service configuration changes must be persisted atomically. A health-check resul
 The application must support:
 
 - Listing services and retrieving a service by ID.
-- Retrieving the latest result for a service and its result history, ordered by `checked_at` descending.
+- Retrieving the latest result for a service and its result history, ordered by `checked_at DESC, id DESC`.
 - Listing enabled services for scheduling.
 - Inserting a result for a service.
 
-The `(service_id, checked_at DESC)` index supports latest-result and history queries.
+The `(service_id, checked_at DESC, id DESC)` index supports latest-result and history queries.
 
 `response_time_ms` records elapsed time for successful and failed checks whenever measurable. It is `NULL` only when no duration can be measured.
 

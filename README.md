@@ -1,23 +1,45 @@
 # SeptPulse
 
-A service-health monitoring system I'm currently designing & about to start writing using Go + PostgreSQL.
+A service-health monitoring system I'm designing and about to start building with Go and PostgreSQL. It periodically checks configured HTTP/HTTPS endpoints, records each result, and exposes service configuration and monitoring data through a REST API.
 
-**Current status:** Study and design phase
+**Status:** Design and implementation planning
 
-## Design
+## Documentation Index
 
-I've documented the overall system architecture, the health-check flow, and the component responsibilities in the [architecture document](docs/architecture.md).  
-Planned scope and constraints: [MVP requirements](docs/requirements.md)
+- [Requirements](docs/requirements.md): MVP scope and constraints
+- [Architecture](docs/architecture.md): components and health-check flow
+- [API design](docs/api-design.md): endpoints, payloads, ordering, and validation
+- [Database design](docs/database-design.md): PostgreSQL schema, relationships, indexes, and queries
+<!-- - [Implementation decisions](docs/implementation-decisions.md): decisions to settle during implementation -->
 
-### High-level
+## MVP scope
 
-#### Architecture
+The first version is planned for a single application instance and a single PostgreSQL database. It will let users register, update, enable, disable, and remove services, then retrieve their current status and check history. The [MVP requirements](docs/requirements.md) describe the planned behaviour and constraints.
+
+## Architecture
 
 ![SeptPulse system architecture](docs/diagrams/architecture.png)
 
-#### Health-check Sequence
+The API manages service configuration and exposes results. A scheduler finds enabled services that are due for a check and sends work to a bounded worker pool. Workers make HTTP(S) requests, evaluate the outcomes against each service's expected status codes, and persist the completed results in PostgreSQL. I've documented the architecture and the health-check execution sequence in the [high-level design document](docs/architecture.md).
 
-![health-check sequence](docs/diagrams/sequence.png)
+## API design
+
+The REST API uses the `/api/v1` base path. It supports service registration and updates, service listing and retrieval, and retrieval of the current result and historical results. Service configuration includes the endpoint URL, check interval, timeout, and expected HTTP status range. In the [API design document](docs/api-design.md), I have defined the request and response formats, endpoints, and validation rules.
+
+> [!IMPORTANT]  
+> The API design specifies HTTP or HTTPS URLs that resolve only to public IP addresses, with the same restriction applied to redirect destinations. I still need to enforce this safely during implementation, including how address resolution and redirects are handled.
+
+## Database design
+
+PostgreSQL stores service configuration in `services` and completed checks in `check_results`. Each result belongs to a service, and deleting a service removes its results. Database constraints enforce valid configuration and result values. An index on `(service_id, checked_at DESC, id DESC)` supports result history and latest-result queries, with `id` providing a deterministic tie-breaker for when timestamps happen to match. In the [database design document](docs/database-design.md), I've covered the schema, relationships, indexes, and query patterns.
+
+![SeptPulse database entity relationship diagram](docs/diagrams/er.png)
+
+## Health-check Sequence
+
+![SeptPulse health-check sequence](docs/diagrams/sequence.png)
+
+For each check, a worker measures the request time and reports either an HTTP response or a transport failure. The health evaluator determines whether the result is healthy or unhealthy, and the worker stores it with its completion time. A service with no completed checks has an `unknown` status.
 
 ## References
 
