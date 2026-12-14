@@ -31,6 +31,7 @@ Planned scope and constraints: [MVP requirements](docs/requirements.md)
 - [Go: Managing database connections](https://go.dev/doc/database/manage-connections)
 - [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html)
 - [Sequence diagram combined fragments](https://knowhow.visual-paradigm.com/uml/seq-diagram-combined-fragment)
+- [Go: Ticker](https://pkg.go.dev/time#Ticker)
 
 ## Author
 
