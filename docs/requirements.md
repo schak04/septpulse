@@ -14,7 +14,6 @@
   > - expected HTTP status code (single or a range)
 
 - List registered services.
-- Retrieve the current (most recently completed) monitoring status of a service.
 - A service that has never been checked must have an `unknown` monitoring status (not `healthy` or `unhealthy`).
 - Record the response time of each health check.
 - Record failures, including timeout and connection errors.
@@ -22,7 +21,8 @@
 - Remove a service.
 - Periodically check service health.
 - Store health-check results.
-- Retrieve historical results.
+- Retrieve the current (most recently completed) monitoring status of a service.
+- Retrieve historical results of a service.
 
 ---
 
