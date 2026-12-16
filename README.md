@@ -54,9 +54,10 @@ For each check, a worker measures the request time and reports either an HTTP re
 - [Go net/http package](https://pkg.go.dev/net/http)
 - [Go: Accessing a relational database](https://go.dev/doc/database)
 - [Go: Managing database connections](https://go.dev/doc/database/manage-connections)
-- [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html)
 - [Sequence diagram combined fragments](https://knowhow.visual-paradigm.com/uml/seq-diagram-combined-fragment)
 - [Go: Ticker](https://pkg.go.dev/time#Ticker)
+- [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html)
+- [PostgreSQL on Arch Linux: From Zero to Running in 5 Minutes](https://dev.to/zilton7/postgresql-on-arch-linux-from-zero-to-running-in-5-minutes-1o5m)
 
 ## Author
 
