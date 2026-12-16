@@ -1,6 +1,6 @@
 # SeptPulse
 
-A service-health monitoring system I have designed and am currently building with Go and PostgreSQL.  
+A service-health monitoring system I have designed and am currently writing in Go, with PostgreSQL for persistence.  
 It periodically checks configured HTTP/HTTPS endpoints, records each result, and exposes service configuration and monitoring data through a REST API.
 
 > [!IMPORTANT]  
