@@ -51,6 +51,8 @@ For each check, a worker measures the request time and reports either an HTTP re
 - [Go: Pipelines](https://go.dev/blog/pipelines)
 - [Go: Context](https://go.dev/blog/context)
 - [Go context package](https://pkg.go.dev/context)
+- [Go pgx wiki](https://github.com/jackc/pgx/wiki/Getting-started-with-pgx)
+- [Go pgx: pgxpool](https://pkg.go.dev/github.com/jackc/pgx/v5/pgxpool)
 - [Go net/http package](https://pkg.go.dev/net/http)
 - [Go: Accessing a relational database](https://go.dev/doc/database)
 - [Go: Managing database connections](https://go.dev/doc/database/manage-connections)
