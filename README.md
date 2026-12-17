@@ -60,6 +60,7 @@ For each check, a worker measures the request time and reports either an HTTP re
 - [Go: Ticker](https://pkg.go.dev/time#Ticker)
 - [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html)
 - [PostgreSQL on Arch Linux: From Zero to Running in 5 Minutes](https://dev.to/zilton7/postgresql-on-arch-linux-from-zero-to-running-in-5-minutes-1o5m)
+- [Goose documentation](https://pressly.github.io/goose)
 
 ## Author
 
