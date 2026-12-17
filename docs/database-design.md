@@ -98,6 +98,8 @@ A service without any completed health checks has the status `unknown`.
 
 Service configuration changes must be persisted atomically. A health-check result is stored only after the check completes, and a failed insert must not be treated as persisted. The HTTP request to the monitored service must not run inside a database transaction.
 
+`created_at` and the initial `updated_at` are set by the database. The application must update `updated_at` whenever a service configuration changes.
+
 ### Query Patterns
 
 The application must support:
