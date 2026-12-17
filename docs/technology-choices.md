@@ -23,3 +23,4 @@ I chose `goose` because:
 - It supports versioned SQL migrations with separate up and down sections, which fits the project's PostgreSQL schema and keeps schema changes explicit.
 - Its CLI provides the migration workflow I need. I do not see a major technical advantage over other established migration tools for this project, so familiarity is also a reason for this choice.
 - I have used it before, and wanted to build on that experience.
+- I will use the CLI to apply migrations for now. If programmatic migrations are needed later, I can use the Goose package through an explicit migration command rather than at service startup.
