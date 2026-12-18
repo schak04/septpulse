@@ -16,6 +16,8 @@ I chose `pgx v5 with pgxpool` because it:
 - integrates naturally with Go's `context` package.
 - Also, I've used it before.
 
+> https://github.com/jackc/pgx#choosing-between-the-pgx-and-databasesql-interfaces
+
 ## Migrations
 
 I chose `goose` because:
