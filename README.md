@@ -64,6 +64,8 @@ For each check, a worker measures the request time and reports either an HTTP re
 - [Goose documentation](https://pressly.github.io/goose)
 - [Goose: Postgres](https://pressly.github.io/goose/databases/postgres)
 - [Goose: Environment Variables](https://pressly.github.io/goose/reference/environment-variables)
+- [GoDotEnv repo](https://github.com/joho/godotenv)
+- [Go: godotenv package](https://pkg.go.dev/github.com/joho/godotenv)
 
 ## Author
 
