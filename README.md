@@ -48,9 +48,9 @@ For each check, a worker measures the request time and reports either an HTTP re
 
 - [Monitoring Distributed Systems, Google SRE Book](https://sre.google/sre-book/monitoring-distributed-systems)
 - [Prometheus: Getting started](https://prometheus.io/docs/introduction/first_steps)
-- [Go: Pipelines](https://go.dev/blog/pipelines)
-- [Go: Context](https://go.dev/blog/context)
 - [Go context package](https://pkg.go.dev/context)
+- [Go Concurrency Patterns: Context](https://go.dev/blog/context)
+- [Go Concurrency Patterns: Pipelines](https://go.dev/blog/pipelines)
 - [Go pgx wiki](https://github.com/jackc/pgx/wiki/Getting-started-with-pgx)
 - [Go: pgx package](https://pkg.go.dev/github.com/jackc/pgx)
 - [Go pgx: pgxpool](https://pkg.go.dev/github.com/jackc/pgx/v5/pgxpool)
